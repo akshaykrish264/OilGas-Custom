@@ -1,0 +1,25 @@
+[
+ {
+  "doctype": "Custom Field",
+  "dt": "Asset",
+  "fieldname": "barcode_section",
+  "fieldtype": "Section Break",
+  "insert_after": "is_composite_component",
+  "label": "Barcodes",
+  "module": "OilGas Custom",
+  "name": "Asset-barcode_section"
+ },
+ {
+  "allow_on_submit": 1,
+  "doctype": "Custom Field",
+  "dt": "Asset",
+  "fieldname": "asset_barcodes",
+  "fieldtype": "Table",
+  "insert_after": "barcode_section",
+  "label": "Barcodes",
+  "module": "OilGas Custom",
+  "name": "Asset-asset_barcodes",
+  "no_copy": 1,
+  "options": "Asset Barcode"
+ }
+]

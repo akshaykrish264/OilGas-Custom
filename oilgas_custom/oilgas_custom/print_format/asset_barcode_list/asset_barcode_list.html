@@ -1,0 +1,71 @@
+<style>
+	.asset-barcodes { padding: 12px; color: #171717; }
+	.asset-barcodes h3 { margin: 16px 0 12px; font-size: 18px; font-weight: bold; }
+	.asset-barcodes table { width: 100%; border-collapse: collapse; }
+	.asset-barcodes .details { margin-bottom: 18px; }
+	.asset-barcodes .details td { padding: 3px 8px 3px 0 !important; vertical-align: top; }
+	.asset-barcodes .details .label-cell { color: #666; width: 18%; }
+	.asset-barcodes .details .value-cell { width: 32%; }
+	.asset-barcodes .barcodes th,
+	.asset-barcodes .barcodes td { border: 1px solid #ccc; padding: 8px !important; vertical-align: middle; }
+	.asset-barcodes .barcodes th { background: #f3f3f3; text-align: left; }
+	.asset-barcodes .barcodes tr { page-break-inside: avoid; }
+	.asset-barcodes .barcode-cell { text-align: center; background: #fff; }
+	.asset-barcodes .barcode-cell img { max-width: 100%; }
+	.asset-barcodes .barcode-text { font-family: monospace; font-size: 13px; word-break: break-all; }
+</style>
+
+{% if letter_head and not no_letterhead %}
+{# Kept in the page body: wkhtmltopdf without the Qt patches drops repeating headers #}
+<div class="letter-head">{{ letter_head }}</div>
+{% endif %}
+
+<div class="asset-barcodes">
+	{% if doc.docstatus == 2 %}<h4 class="text-center">{{ _("CANCELLED") }}</h4>
+	{% elif doc.docstatus == 0 and print_settings.add_draft_heading %}<h4 class="text-center">{{ _("DRAFT") }}</h4>{% endif %}
+
+	<h3>{{ _("Asset Barcodes") }}</h3>
+
+	<table class="details">
+		<tr>
+			<td class="label-cell">{{ _("Asset") }}</td><td class="value-cell">{{ doc.name }}</td>
+			<td class="label-cell">{{ _("Asset Name") }}</td><td class="value-cell">{{ (doc.asset_name or "") | e }}</td>
+		</tr>
+		<tr>
+			<td class="label-cell">{{ _("Item Code") }}</td><td class="value-cell">{{ (doc.item_code or "") | e }}</td>
+			<td class="label-cell">{{ _("Asset Category") }}</td><td class="value-cell">{{ (doc.asset_category or "") | e }}</td>
+		</tr>
+		<tr>
+			<td class="label-cell">{{ _("Location") }}</td><td class="value-cell">{{ (doc.location or "") | e }}</td>
+			<td class="label-cell">{{ _("Company") }}</td><td class="value-cell">{{ (doc.company or "") | e }}</td>
+		</tr>
+	</table>
+
+	<table class="barcodes">
+		<thead>
+			<tr>
+				<th style="width: 8%">{{ _("No.") }}</th>
+				<th style="width: 70%">{{ _("Barcode") }}</th>
+				<th style="width: 22%">{{ _("Barcode Type") }}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for row in doc.asset_barcodes or [] %}
+			<tr>
+				<td>{{ row.idx }}</td>
+				<td class="barcode-cell">
+					<img src="{{ asset_barcode_image(row.barcode, row.barcode_type) }}" alt="">
+					<div class="barcode-text">{{ row.barcode | e }}</div>
+				</td>
+				<td>{{ row.barcode_type }}</td>
+			</tr>
+			{% else %}
+			<tr><td colspan="3">{{ _("No barcodes added to this asset.") }}</td></tr>
+			{% endfor %}
+		</tbody>
+	</table>
+</div>
+
+{% if footer and not no_letterhead %}
+<div class="letter-head-footer">{{ footer }}</div>
+{% endif %}

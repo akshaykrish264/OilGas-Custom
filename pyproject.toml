@@ -9,6 +9,8 @@ readme = "README.md"
 dynamic = ["version"]
 dependencies = [
     # "frappe~=16.0.0" # Installed and managed by bench.
+    # draws the barcodes in the Asset Barcode List print format
+    "python-barcode>=0.16,<1",
 ]
 
 [build-system]

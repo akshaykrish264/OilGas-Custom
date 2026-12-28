@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -262,3 +262,17 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# Asset barcodes
+# --------------
+
+fixtures = [{"dt": "Custom Field", "filters": [["module", "=", "OilGas Custom"]]}]
+
+doc_events = {
+	"Asset": {
+		"before_insert": "oilgas_custom.asset_barcode.clear_on_split",
+		"validate": "oilgas_custom.asset_barcode.validate_barcodes",
+		"before_update_after_submit": "oilgas_custom.asset_barcode.validate_barcodes",
+	}
+}
+
+jinja = {"methods": ["oilgas_custom.asset_barcode.asset_barcode_image"]}
